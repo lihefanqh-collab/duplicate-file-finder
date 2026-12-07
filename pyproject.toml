@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lihefanqh-collab-duplicate-file-finder"
+version = "0.1.0"
+description = "Find duplicate files by size and SHA-256 without deleting anything."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = []
+authors = [{name = "lihefanqh-collab"}]
+
+[project.urls]
+Homepage = "https://github.com/lihefanqh-collab/duplicate-file-finder"
+Issues = "https://github.com/lihefanqh-collab/duplicate-file-finder/issues"
+
+[project.scripts]
+duplicate-file-finder = "duplicate_finder:main"
+
+[tool.setuptools]
+py-modules = ["duplicate_finder"]
