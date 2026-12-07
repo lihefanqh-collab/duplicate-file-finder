@@ -1,5 +1,7 @@
 # Duplicate File Finder
 
+[![CI](https://github.com/lihefanqh-collab/duplicate-file-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/lihefanqh-collab/duplicate-file-finder/actions/workflows/ci.yml)
+
 [简体中文](README.zh-CN.md) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
 
 Find duplicate files by size and SHA-256 without deleting anything.
@@ -26,6 +28,14 @@ duplicate-file-finder . --min-size 1048576 --json
 ```
 
 Without installing, run `python duplicate_finder.py --help`.
+
+### Exclude noisy directories
+
+```sh
+duplicate-file-finder . --exclude-dir .git --exclude-dir node_modules --exclude-dir __pycache__
+```
+
+Repeat `--exclude-dir` to skip exact directory names at any nesting level. Symbolic-link scan roots are rejected. Use `--version` to inspect the installed version.
 
 ## Testing
 
