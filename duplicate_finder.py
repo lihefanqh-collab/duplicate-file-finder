@@ -8,15 +8,18 @@ from pathlib import Path
 import stat
 
 
-def scan(root, min_size=1):
+def scan(root, min_size=1, exclude_dirs=()):
+    if min_size < 0:
+        raise ValueError('min_size must be nonnegative')
+    excluded = set(exclude_dirs)
     root = Path(root)
-    if not root.is_dir():
+    if root.is_symlink() or not root.is_dir():
         raise ValueError('root must be a directory')
     sizes, errors, seen = defaultdict(list), [], set()
     def walk_error(error):
         errors.append(str(error))
     for directory, dirs, names in os.walk(root, followlinks=False, onerror=walk_error):
-        dirs.sort()
+        dirs[:] = sorted(name for name in dirs if name not in excluded and not (Path(directory) / name).is_symlink())
         for name in sorted(names):
             p = Path(directory) / name
             try:
@@ -63,11 +66,13 @@ def main():
     p.add_argument('directory', type=Path)
     p.add_argument('--min-size', type=int, default=1)
     p.add_argument('--json', action='store_true')
+    p.add_argument('--exclude-dir', action='append', default=[], metavar='NAME', help='Skip directories with this exact name; repeatable')
+    p.add_argument('--version', action='version', version='%(prog)s 0.2.0')
     a = p.parse_args()
     if a.min_size < 0:
         p.error('--min-size must be nonnegative')
     try:
-        report = scan(a.directory, a.min_size)
+        report = scan(a.directory, a.min_size, a.exclude_dir)
     except (OSError, ValueError) as e:
         p.exit(2, f'{e}\n')
     if a.json:
