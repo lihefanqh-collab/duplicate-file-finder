@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lihefanqh-collab-duplicate-file-finder"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find duplicate files by size and SHA-256 without deleting anything."
 readme = "README.md"
 requires-python = ">=3.9"
