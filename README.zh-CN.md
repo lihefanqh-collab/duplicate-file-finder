@@ -36,3 +36,7 @@ python -m unittest discover -v
 跳过符号链接和重复硬链接 inode。统计为逻辑字节数，并非实际磁盘占用。退出码 2 表示扫描错误或输入无效。删除文件前请重新核对。
 
 欢迎报告问题和提交改进建议。
+
+## 0.2.0 新功能
+
+`--exclude-dir .git --exclude-dir node_modules` 可重复指定要跳过的目录名称，对任意深度有效。拒绝符号链接扫描根目录；`--version` 显示版本号。
